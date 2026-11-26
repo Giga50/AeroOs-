@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AeroOS — прошивка для Android с собственным дизайном</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{--bg:#F2F6FA;--surface:#FFFFFF;--ink:#0C1A2B;--muted:#4F6378;--line:#CBD8E4;--accent:#2447F5;--on-accent:#FFFFFF;--board:#0B1827;--board-line:#21364D;--board-ink:#EAF2F9;--board-muted:#8CA3B9;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060E1A;--surface:#0E1D31;--ink:#EAF2F9;--muted:#9BB1C5;--line:#1F3550;--accent:#7C9BFF;--on-accent:#060E1A;--board:#0A1626;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#060E1A;--surface:#0E1D31;--ink:#EAF2F9;--muted:#9BB1C5;--line:#1F3550;--accent:#7C9BFF;--on-accent:#060E1A;--board:#0A1626;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font:700 21px Unbounded,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;color:inherit}
+nav{display:flex;gap:22px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.hero{max-width:780px;padding:56px 0 88px}
+h1{font:700 clamp(34px,6.4vw,66px)/1.04 Unbounded,system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 22px}
+.lead{font-size:19px;color:var(--muted);max-width:46ch;margin:0 0 30px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:12px;padding:15px 24px;font-weight:500;text-decoration:none}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(26px,4.6vw,38px)/1.12 Unbounded,system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 12px}
+.sub{color:var(--muted);max-width:56ch;margin:0 0 32px}
+.tools{display:none;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools.on{display:flex}
+input[type=search],select{font:400 16px Onest,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:46px}
+input[type=search]{flex:1 1 240px}
+.board{background:var(--board);color:var(--board-ink);border-radius:18px;overflow:hidden}
+.head,.fw{display:grid;grid-template-columns:1.7fr 1fr .8fr .9fr .9fr 110px;gap:12px;align-items:center;padding:16px 22px}
+.head{color:var(--board-muted);font-size:14px;border-bottom:1px solid var(--board-line)}
+.fw{border-bottom:1px solid var(--board-line);font-variant-numeric:tabular-nums}
+.fw:last-child{border-bottom:0}
+.fw b{font-size:18px;font-weight:500}
+.dl{text-align:center;text-decoration:none;background:var(--board-ink);color:var(--board);font-weight:700;font-size:15px;border-radius:8px;padding:9px 12px}
+.lbl{display:none}
+.empty{padding:56px 22px;max-width:560px}
+.empty b{display:block;font:500 22px/1.25 Unbounded,system-ui,sans-serif;margin-bottom:10px}
+.empty p{margin:0;color:var(--board-muted)}
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.about h3{margin:0 0 8px;font-size:19px;font-weight:500}
+.about p{margin:0;color:var(--muted);font-size:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){
+ .hero{padding:32px 0 56px}
+ .about{grid-template-columns:1fr;gap:24px}
+ .head{display:none}
+ .fw{grid-template-columns:1fr 1fr;gap:8px 14px}
+ .fw>:first-child,.dl{grid-column:1/-1}
+ .lbl{display:block;color:var(--board-muted);font-size:13px}
+ nav a:first-child{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">AeroOS</a>
+  <nav><a href="#about">О проекте</a><a href="#catalog">Каталог</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Прошивка для Android с собственным дизайном</h1>
+    <p class="lead">AeroOS — прошивка для Android со своим дизайном. В каталоге можно выбрать модель телефона и скачать подходящую сборку. Раньше проект назывался NeoUI.</p>
+    <a class="btn" href="#catalog">Открыть каталог</a>
+  </div>
+</div>
+
+<section id="about">
+  <h2>О проекте</h2>
+  <p class="sub">AeroOS — прошивка на Android со своим дизайном и каталог сборок для разных телефонов.</p>
+  <div class="about">
+    <div><h3>Всё в одном месте</h3><p>Прошивки собраны в каталоге и отсортированы по моделям телефонов.</p></div>
+    <div><h3>Свой дизайн</h3><p>У системы собственный внешний вид, который отличает её от других прошивок.</p></div>
+    <div><h3>Раньше — NeoUI</h3><p>Проект сменил название и продолжает развиваться как AeroOS.</p></div>
+  </div>
+</section>
+
+<section id="catalog">
+  <h2>Каталог прошивок</h2>
+  <p class="sub">Здесь появятся сборки для разных моделей. Их можно будет искать по названию и сортировать по дате или размеру.</p>
+  <div class="tools" id="tools">
+    <input type="search" id="q" placeholder="Модель телефона" aria-label="Поиск по модели">
+    <select id="sort" aria-label="Сортировка">
+      <option value="new">Сначала новые</option>
+      <option value="old">Сначала старые</option>
+      <option value="size">По размеру</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+  <div class="board" role="table" aria-label="Список прошивок">
+    <div class="head" id="head" role="row" hidden><span>Устройство</span><span>Версия</span><span>Android</span><span>Размер</span><span>Дата</span><span></span></div>
+    <div id="list"></div>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 AeroOS, раньше NeoUI</span><span>Названия устройств принадлежат их владельцам.</span></footer>
+</div>
+
+<script>
+(function(){
+  // Чтобы добавить прошивку, внесите её сюда:
+  // {m:'Модель',v:'1.0.0',a:'15',mb:1100,d:'2026-12-01',u:'https://ссылка-на-файл'}
+  var DATA=[];
+  var $=function(i){return document.getElementById(i)};
+  var st={q:'',sort:'new'};
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function size(mb){return mb>=1000?(mb/1000).toFixed(2).replace('.',',')+' ГБ':mb+' МБ'}
+  function date(d){var p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+  function render(){
+    var list=$('list');
+    if(!DATA.length){
+      list.innerHTML='<div class="empty"><b>Первые сборки скоро</b><p>Каталог пока пуст. Когда выйдет первая прошивка, она появится здесь вместе со ссылкой на скачивание.</p></div>';
+      return;
+    }
+    $('tools').classList.add('on');$('head').hidden=false;
+    var q=st.q.trim().toLowerCase();
+    var r=DATA.filter(function(x){return !q||x.m.toLowerCase().indexOf(q)>-1});
+    r.sort(function(a,b){
+      if(st.sort==='new')return b.d.localeCompare(a.d);
+      if(st.sort==='old')return a.d.localeCompare(b.d);
+      if(st.sort==='size')return a.mb-b.mb;
+      return a.m.localeCompare(b.m,'ru');
+    });
+    list.innerHTML=r.length?r.map(function(x){
+      return '<div class="fw" role="row"><b>'+esc(x.m)+'</b>'+
+        '<div><span class="lbl">Версия</span>'+esc(x.v)+'</div>'+
+        '<div><span class="lbl">Android</span>'+esc(x.a)+'</div>'+
+        '<div><span class="lbl">Размер</span>'+size(x.mb)+'</div>'+
+        '<div><span class="lbl">Дата</span>'+date(x.d)+'</div>'+
+        '<a class="dl" href="'+esc(x.u||'#')+'">Скачать</a></div>';
+    }).join(''):'<div class="empty"><b>Ничего не найдено</b><p>Для такой модели пока нет сборок. Попробуйте изменить запрос.</p></div>';
+  }
+  $('q').addEventListener('input',function(e){st.q=e.target.value;render()});
+  $('sort').addEventListener('change',function(e){st.sort=e.target.value;render()});
+  render();
+})();
+</script>
+</body>
+</html>
